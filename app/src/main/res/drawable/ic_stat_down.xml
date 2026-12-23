@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Statusbar-Icon: Download-Pfeil DICK (aktiver Downstream), Upload-Pfeil dünn. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10,2 L14,2 L14,7 L17,7 L12,11 L7,7 L10,7 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11,22 L13,22 L13,17 L16,17 L12,13 L8,17 L11,17 Z" />
+</vector>

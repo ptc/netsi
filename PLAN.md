@@ -146,6 +146,11 @@ SpeedService (Foreground Service, Typ "specialUse")
 - [x] **Live-Vorschau in den Einstellungen:** Outlined-Card ganz oben zeigt die aktuelle
       Up-/Download-Rate im gleichen Format wie die Notification; misst unabhängig über einen
       eigenen SpeedMeter (500 ms), läuft nur solange die Einstellungen geöffnet sind (onResume/onPause)
+- [x] **Dynamisches Statusbar-Icon:** Vier Icon-Varianten (beide Pfeile dünn / Download dick /
+      Upload dick / beide dick); der Pfeil einer Richtung wird dicker, sobald in diese Richtung
+      Daten fließen (Schwelle 512 B/s zum Aktivieren, 256 B/s zum Deaktivieren – Hysterese
+      gegen Flackern). Zahlen direkt in der Statusbar bleiben unter Stock-Android unmöglich
+      (System vergibt nur Icon-Slots) – die dickeren Pfeile sind der machbare Ersatz.
 - [ ] Kurzer Gegencheck auf dem Gerät durch den Nutzer (Anzeige, Einheit, Icon, Vorschau)
 
 ## Erledigte Klärungen / verbleibende Risiken

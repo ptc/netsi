@@ -17,6 +17,8 @@ aktualisiert alle 0,5 oder 1 Sekunde.
   die Einheit bleibt am Spaltenrand verankert
 - **Live-Vorschau** ganz oben in den Einstellungen: aktuelle Rate im gleichen Format
   wie die Notification
+- **Dynamisches Statusbar-Icon:** Die Pfeile in der Statusbar werden dicker, sobald in die
+  Richtung Daten fließen (ab ca. 512 B/s, mit Hysterese gegen Flackern)
 - **Update-Intervall** konfigurierbar: 0,5 s oder 1 s
 - **Drawer-Notification und QS-Tile separat ein-/ausschaltbar**
 - **Energiebewusst:** Messung läuft nur bei eingeschaltetem Display; bei Screen OFF
@@ -86,8 +88,9 @@ Details und festgelegte Entscheidungen: [PLAN.md](PLAN.md).
 - **Position in der Leiste:** Android überlässt die Sortierung der Notifications dem System.
   Netsi ist als `ongoing` mit hoher Priorität auf einen vorderen Platz optimiert, eine
   Garantie für Position 1 gibt es nicht (z. B. haben Anrufe Vorrang).
-- **Statusbar:** Text direkt neben den Statusbar-Icons ist unter Stock-Android nicht möglich;
-  dort erscheint nur das App-Icon, die Raten stehen im Drawer bzw. im QS-Tile.
+- **Statusbar:** Text oder Zahlen direkt in der Statusbar-Leiste sind unter Stock-Android
+  nicht möglich – das System vergibt dort nur Icon-Slots. Dort erscheint das Netsi-Icon,
+  dessen Pfeile bei aktivem Traffic dicker werden; die Raten stehen im Drawer bzw. im QS-Tile.
 - **Screen OFF:** Um als Foreground Service zu laufen, zeigt Netsi bei ausgeschaltetem
   Display eine minimale, stille Notification ohne Geschwindigkeits-Anzeige; gemessen wird
   in dieser Phase nicht.

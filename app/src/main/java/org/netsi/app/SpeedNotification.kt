@@ -45,7 +45,11 @@ object SpeedNotification {
     }
 
     /** Notification mit der Live-Anzeige: Upload über Download, zwei feste Wertspalten. */
-    fun buildSpeed(context: Context, speed: Speed): Notification {
+    fun buildSpeed(
+        context: Context,
+        speed: Speed,
+        iconRes: Int = R.drawable.ic_stat_netsi
+    ): Notification {
         val mode = Settings.unitMode(context)
         val views = RemoteViews(context.packageName, R.layout.notification_speed).apply {
             when (mode) {
@@ -79,7 +83,7 @@ object SpeedNotification {
         }
 
         return NotificationCompat.Builder(context, CHANNEL_SPEED)
-            .setSmallIcon(R.drawable.ic_stat_netsi)
+            .setSmallIcon(iconRes)
             .setStyle(NotificationCompat.DecoratedCustomViewStyle())
             .setCustomContentView(views)
             .setContentIntent(settingsPendingIntent(context))
@@ -110,9 +114,9 @@ object SpeedNotification {
             .build()
     }
 
-    fun update(context: Context, speed: Speed) {
+    fun update(context: Context, speed: Speed, iconRes: Int = R.drawable.ic_stat_netsi) {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
-        nm.notify(NOTIFICATION_ID, buildSpeed(context, speed))
+        nm.notify(NOTIFICATION_ID, buildSpeed(context, speed, iconRes))
     }
 
     fun cancel(context: Context) {
