@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tabellenartiges Layout: feste Pfeil-Spalte plus je eine eigene Spalte für
+     Byte-Wert (links) und Bit-Wert (rechts) – beide rechtsbündig, Monospace,
+     feste Feldbreiten. So stehen beide Werte fest und verschieben einander nicht.
+     Im Einzel-Einheiten-Modus wird die ungenutzte Spalte per Code ausgeblendet. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="24dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/arrow_up"
+            android:textColor="@color/notification_text"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/text_upload_bytes"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="4"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:gravity="end"
+            android:singleLine="true"
+            android:textColor="@color/notification_text"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/text_upload_bits"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="5"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:gravity="end"
+            android:singleLine="true"
+            android:textColor="@color/notification_text"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="24dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/arrow_down"
+            android:textColor="@color/notification_text"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/text_download_bytes"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="4"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:gravity="end"
+            android:singleLine="true"
+            android:textColor="@color/notification_text"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/text_download_bits"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="5"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:gravity="end"
+            android:singleLine="true"
+            android:textColor="@color/notification_text"
+            android:textSize="14sp" />
+    </LinearLayout>
+</LinearLayout>

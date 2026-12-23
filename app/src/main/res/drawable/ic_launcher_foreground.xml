@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptives Icon: Vordergrund mit den Netsi-Pfeilen (108dp Viewport, Safe Zone beachtet). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M51,30 L57,30 L57,42 L64,42 L54,54 L44,42 L51,42 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M51,84 L57,84 L57,72 L64,72 L54,60 L44,72 L51,72 Z" />
+</vector>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Statusbar-Icon: Download-Pfeil über Upload-Pfeil, monochrom (Alpha-Maske). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11,2 L13,2 L13,7 L16,7 L12,11 L8,7 L11,7 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11,22 L13,22 L13,17 L16,17 L12,13 L8,17 L11,17 Z" />
+</vector>
