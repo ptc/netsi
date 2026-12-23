@@ -4,6 +4,19 @@
   <img src="screenshot/icon.png" width="96" alt="netsi App-Icon">
 </p>
 
+<p align="center">
+  <a href="https://github.com/ptc/netsi/actions/workflows/release.yml">
+    <img src="https://github.com/ptc/netsi/actions/workflows/release.yml/badge.svg" alt="Status des Release-Workflows">
+  </a>
+  <a href="https://github.com/ptc/netsi/releases">
+    <img src="https://img.shields.io/github/v/release/ptc/netsi" alt="Neuestes Release">
+  </a>
+  <a href="https://github.com/ptc/netsi/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/ptc/netsi" alt="Lizenz">
+  </a>
+  <img src="https://img.shields.io/badge/API-26%2B-brightgreen.svg" alt="minSdk 26+">
+</p>
+
 Minimaler **Net Speed Indicator** für Android. Netsi zeigt live, mit welcher
 Geschwindigkeit gerade Daten herunter- und hochgeladen werden – als
 Ongoing-Notification im Notification-Drawer, optional als Quick-Settings-Tile.
@@ -88,6 +101,27 @@ App-Einstellungen gehen verloren.
 
 Der detaillierte Implementierungsstand und die einzelnen Arbeitsschritte sind in
 [PLAN.md](PLAN.md) dokumentiert (englisch).
+
+## Releases (GitHub Actions)
+
+Ein Push eines Version-Tags (`vMAJOR.MINOR.PATCH`, z. B. `v1.0.0`) startet
+[.github/workflows/release.yml](.github/workflows/release.yml): GitHub baut das
+signierte Release-APK und hängt es an ein neues GitHub Release an. Versionsname und
+-code werden aus dem Tag abgeleitet (`1.2.3` → versionName `1.2.3`, versionCode `10203`).
+
+Benötigte Repository-Secrets (**Settings → Secrets and variables → Actions**):
+
+| Secret | Inhalt |
+|---|---|
+| `KEYSTORE_BASE64` | Base64 deines Release-Keystores – macOS: `base64 -i my-release.keystore \| pbcopy`, dann in das Secret-Feld einfügen |
+| `KEYSTORE_PASSWORD` | Keystore-Passwort (aus deiner `local.properties`) |
+| `KEY_ALIAS` | Key-Alias (z. B. `netsi`) |
+| `KEY_PASSWORD` | Key-Passwort (aus deiner `local.properties`) |
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
 
 ## Benutzung
 

@@ -142,6 +142,16 @@ SpeedService (foreground service, type "specialUse")
 - [x] Screenshot of the notification integrated (`screenshot/notification-drawer.jpg`)
 - [x] `build.sh` made portable (respects `JAVA_HOME`, fallbacks)
 
+### 10. CI: release build on version tag (GitHub Actions) ✅
+- [x] Workflow `.github/workflows/release.yml`: on tag `v*` → JDK 21 + Android SDK →
+      signed release build → GitHub release with APK attached
+- [x] Version derived from the tag via `-PversionName`/`-PversionCode`
+      (`app/build.gradle.kts`); verified locally (tag 1.2.3 → versionCode 10203)
+- [x] Signing via GitHub secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`,
+      `KEY_PASSWORD`); the keystore only exists inside the secrets store on CI
+- [x] Workflow YAML syntax-checked; setup documented in README (en/de)
+- [x] Build badges in README (en/de): workflow status, latest release, license, API level
+
 **Known, accepted lint warnings:**
 - `OldTargetApi`: targetSdk 35, latest available is 36 (compileSdk 35 installed).
 - `GradleDependency`: newer versions of core-ktx/appcompat/material available;

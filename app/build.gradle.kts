@@ -22,8 +22,9 @@ android {
         applicationId = "org.netsi.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        // Version can be overridden via -PversionName/-PversionCode (CI: tag -> version)
+        versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 1
+        versionName = project.findProperty("versionName") as String? ?: "1.0"
     }
 
     signingConfigs {
