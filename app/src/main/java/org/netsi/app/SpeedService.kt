@@ -12,12 +12,12 @@ import android.os.PowerManager
 import androidx.core.content.ContextCompat
 
 /**
- * Foreground Service, der im konfigurierten Intervall die Netzwerkgeschwindigkeit
- * misst und in der Notification anzeigt.
+ * Foreground service that measures the network speed at the configured interval
+ * and shows it in a notification.
  *
- * Energiesparend: Die Messung (Ticker) läuft nur, während das Display eingeschaltet
- * ist. Bei SCREEN_OFF pausiert der Ticker vollständig; der Service zeigt dann nur
- * noch eine minimale, stille Notification (Vorgabe des Systems für Frontend-Services).
+ * Energy efficient: the measurement (ticker) only runs while the display is on.
+ * On SCREEN_OFF the ticker pauses completely; the service then only shows a
+ * minimal, silent notification (system requirement for foreground services).
  */
 class SpeedService : Service() {
 
@@ -25,7 +25,7 @@ class SpeedService : Service() {
         const val ACTION_START = "org.netsi.app.action.START"
         const val ACTION_STOP = "org.netsi.app.action.STOP"
 
-        /** Ab dieser Rate (B/s) wird der Pfeil dick, erst darunter (Hysterese) wieder dünn. */
+        /** Above this rate (B/s) the arrow becomes thick, only below the off-threshold (hysteresis) thin again. */
         private const val THICK_ON_BYTES_PER_SEC = 512.0
         private const val THICK_OFF_BYTES_PER_SEC = 256.0
     }
@@ -84,7 +84,7 @@ class SpeedService : Service() {
                 stopSelf()
             }
             null -> {
-                // Neustart durch das System (START_STICKY)
+                // Restart by the system (START_STICKY)
                 if (Settings.isEnabled(this)) startMeasurement() else stopSelf()
             }
         }
@@ -124,7 +124,7 @@ class SpeedService : Service() {
         if (running) updateForegroundNotification()
     }
 
-    /** Zeigt je nach Zustand die Speed-Anzeige oder die minimale Notification. */
+    /** Shows the speed display or the minimal notification depending on state. */
     private fun updateForegroundNotification() {
         val notification = if (screenOn && Settings.showNotification(this)) {
             SpeedNotification.buildSpeed(this, SpeedState.lastSpeed, currentIcon())
@@ -134,7 +134,7 @@ class SpeedService : Service() {
         startForeground(SpeedNotification.NOTIFICATION_ID, notification)
     }
 
-    /** Hysterese: Pfeil wird ab THICK_ON dick und erst unter THICK_OFF wieder dünn. */
+    /** Hysteresis: arrow becomes thick at THICK_ON and only thin again below THICK_OFF. */
     private fun updateArrowState(speed: Speed) {
         downThick = if (downThick) {
             speed.downBytesPerSec >= THICK_OFF_BYTES_PER_SEC
@@ -166,7 +166,7 @@ class SpeedService : Service() {
         try {
             unregisterReceiver(screenReceiver)
         } catch (e: IllegalArgumentException) {
-            // Receiver war nicht registriert – ignorieren.
+            // Receiver was not registered – ignore.
         }
         super.onDestroy()
     }

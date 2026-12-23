@@ -1,104 +1,135 @@
 # netsi
 
-Minimaler **Net Speed Indicator** für Android. Netsi zeigt live, mit welcher Geschwindigkeit
-gerade Daten herunter- und hochgeladen werden – als Ongoing-Notification im
-Notification-Drawer, optional zusätzlich als Quick-Settings-Tile.
+<p align="center">
+  <img src="screenshot/icon.png" width="96" alt="netsi app icon">
+</p>
 
-Im Drawer auf einen Blick: ↑ Upload und ↓ Download, übereinander,
-aktualisiert alle 0,5 oder 1 Sekunde.
+A minimal **net speed indicator** for Android. netsi shows live how fast data is
+currently being downloaded and uploaded – as an ongoing notification in the
+notification drawer, optionally as a quick settings tile.
 
-## Features
-
-- **Live-Anzeige** der Up- und Download-Rate im Notification-Drawer (Upload oben, Download unten)
-- **Quick-Settings-Tile** mit der aktuellen Rate (optional, separat schaltbar)
-- **Einheit konfigurierbar:** Byte/s, Bit/s oder beides (Kombination in einer Zeile)
-- **Tabellenartige Anzeige:** Eigene feste Spalten für Byte- und Bit-Wert (rechtsbündig,
-  Monospace, feste Feldbreiten) – beide Werte stehen fest und verschieben einander nicht;
-  die Einheit bleibt am Spaltenrand verankert
-- **Live-Vorschau** ganz oben in den Einstellungen: aktuelle Rate im gleichen Format
-  wie die Notification
-- **Dynamisches Statusbar-Icon:** Die Pfeile in der Statusbar werden dicker, sobald in die
-  Richtung Daten fließen (ab ca. 512 B/s, mit Hysterese gegen Flackern)
-- **Update-Intervall** konfigurierbar: 0,5 s oder 1 s
-- **Drawer-Notification und QS-Tile separat ein-/ausschaltbar**
-- **Energiebewusst:** Messung läuft nur bei eingeschaltetem Display; bei Screen OFF
-  pausiert der Ticker vollständig (kein Wake Lock, kein Polling)
-- **Minimal & Material:** schlanke Einstellungen-Oberfläche nach Material-3-Guidelines
-- **Privat:** keine Internet-Berechtigung, keine Datensammlung – die Messung erfolgt
-  ausschließlich lokal über `TrafficStats`
+At a glance in the drawer: ↑ upload and ↓ download, stacked,
+updated every 0.5 or 1 second.
 
 ## Screenshots
 
-*(folgen nach dem Gerätetest)*
+![netsi notification in the drawer, unit mode "both"](screenshot/notification-drawer.jpg)
 
-## Voraussetzungen
+## Features
 
-- **Android Studio ist installiert** (wird nicht geöffnet) – daraus nutzt der Build:
-  - das **Android SDK** unter `~/Library/Android/sdk` (Platform API 35)
-  - die mitgelieferte **JetBrains Runtime (JDK 21)** als Java für Gradle
-- Build komplett über die **Kommandozeile** mit dem Gradle Wrapper (Gradle 8.9)
+- **Live display** of up- and download rate in the notification drawer (upload on top, download below)
+- **Quick settings tile** with the current rate (optional, separately toggleable)
+- **Configurable unit:** bytes/s, bits/s or both (combination in one row)
+- **Table-like display:** dedicated fixed columns for byte and bit values (right-aligned,
+  monospace, fixed field widths) – both values stay put and never shift each other
+- **Live preview** at the top of the settings: current rate in the same format as the notification
+- **Dynamic status bar icon:** the arrows in the status bar become thicker as soon as data
+  flows in that direction (from ~512 B/s, with hysteresis against flickering)
+- **Configurable update interval:** 0.5 s or 1 s
+- **Drawer notification and QS tile separately toggleable**
+- **Energy efficient:** measurement only runs while the screen is on; on screen off the
+  ticker pauses completely (no wake lock, no polling)
+- **Minimal & Material:** slim settings screen following Material 3 guidelines
+- **Private:** no internet permission, no data collection – measurement happens
+  exclusively locally via `TrafficStats`
+- **Bilingual:** English and German (follows the system language)
+
+## Requirements
+
+- **JDK 17 or 21** – `build.sh` respects `JAVA_HOME`; on macOS it falls back to the
+  JetBrains Runtime bundled with Android Studio, otherwise to `java` from `PATH`
+- **Android SDK** with platform API 35 – set `sdk.dir` in `local.properties`
+  (e.g. `sdk.dir=/Users/you/Library/Android/sdk`)
+- Build entirely from the **command line** with the Gradle wrapper (Gradle 8.9) –
+  Android Studio is not required
 
 ## Build
 
 ```bash
-# SDK-Pfad eintragen (einmalig, ist bereits in local.properties gesetzt)
+# Set the SDK path once
 echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties
 
-# Debug-APK bauen (build.sh setzt JAVA_HOME auf das JBR aus Android Studio)
+# Debug APK
 ./build.sh assembleDebug
 
-# Lint prüfen
+# Unit tests
+./build.sh testDebugUnitTest
+
+# Lint
 ./build.sh lintDebug
 
-# Auf verbundenes Gerät/Emulator installieren
-~/Library/Android/sdk/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk
+# Release APK (signed, R8-optimized, ~2 MB)
+./build.sh assembleRelease
+# Output: app/build/outputs/apk/release/app-release.apk
+
+# Install on a connected device/emulator
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-`./build.sh` reicht alle Argumente an `./gradlew` durch – es funktionieren also auch
-`./build.sh installDebug`, `./build.sh clean` usw.
+`./build.sh` forwards all arguments to `./gradlew` – `./build.sh installDebug`,
+`./build.sh clean` etc. work too.
 
-Den detaillierten Implementierungsstand und die einzelnen Arbeitsschritte dokumentiert
+**Release signing:** the release build is signed with a keystore. Create your own
+(e.g. `keytool -genkeypair -keystore my-release.keystore -alias netsi -keyalg RSA -keysize 2048 -validity 10000`)
+and add the following to `local.properties` (gitignored):
+
+```
+netsi.keystore=/absolute/path/to/my-release.keystore
+netsi.key.alias=netsi
+netsi.store.password=...
+netsi.key.password=...
+```
+
+Without these entries the release APK is built unsigned. When switching from a debug
+to a release version, uninstall the app first (`adb uninstall org.netsi.app`) – the
+signatures differ and the app settings are lost.
+
+The detailed implementation status and the individual work steps are documented in
 [PLAN.md](PLAN.md).
 
-## Benutzung
+## Usage
 
-1. App öffnen und **„Netsi aktivieren"** einschalten.
-2. Unter Android 13+ der Notification-Berechtigung zustimmen.
-3. Die Geschwindigkeit erscheint fortan im Notification-Drawer (solange das Display an ist).
-4. Optional: Das **QS-Tile** einmalig über das Stift-Symbol in den Quick Settings zur
-   Leiste hinzufügen – Android erlaubt Apps nicht, Tiles programmatisch zu platzieren.
-5. In den Einstellungen lassen sich Intervall, Einheit (Byte/s, Bit/s, beides),
-   Drawer-Notification und Tile unabhängig voneinander konfigurieren; über
-   **„Netsi aktivieren"** wird alles zentral an-/abgeschaltet.
+1. Open the app and switch on **"Enable netsi"**.
+2. On Android 13+ grant the notification permission.
+3. The speed appears in the notification drawer from now on (while the screen is on).
+4. Optional: add the **QS tile** once via the pencil icon in Quick Settings – Android
+   does not allow apps to place tiles programmatically.
+5. In the settings, interval, unit (bytes/s, bits/s, both), drawer notification and tile
+   can be configured independently; **"Enable netsi"** switches everything centrally.
 
-## Architektur (Überblick)
+## Architecture (overview)
 
-| Komponente | Aufgabe |
+| Component | Task |
 |---|---|
-| `SettingsActivity` | Material-3-Einstellungscreen mit Live-Vorschau, SharedPreferences, startet/stoppt den Service |
-| `SpeedService` | Foreground Service; misst TrafficStats-Deltas im konfigurierten Intervall, pausiert bei Screen OFF |
-| `SpeedNotification` | Ongoing-Notification mit RemoteViews-Layout (↑ Upload / ↓ Download übereinander) |
-| `NetsiTileService` | Quick-Settings-Tile mit aktueller Rate (aktualisiert nur bei geöffneter Leiste) |
-| `SpeedMeter` / `SpeedFormatter` | Delta-Messung über `TrafficStats`, Formatierung in B/s, KB/s, MB/s |
+| `SettingsActivity` | Material 3 settings screen with live preview, SharedPreferences, starts/stops the service |
+| `SpeedService` | Foreground service; measures TrafficStats deltas at the configured interval, pauses on screen off |
+| `SpeedNotification` | Ongoing notification with RemoteViews layout (↑ upload / ↓ download, two fixed value columns) |
+| `NetsiTileService` | Quick settings tile with current rate (updates only while the shade is open) |
+| `SpeedMeter` / `SpeedFormatter` | Delta measurement via `TrafficStats`, formatting in B/s, KB/s, MB/s, bit/s, kbit/s, Mbit/s with fixed field widths |
 
-Details und festgelegte Entscheidungen: [PLAN.md](PLAN.md).
+Details and recorded decisions: [PLAN.md](PLAN.md).
 
-## Hinweise & Grenzen
+## Notes & limits
 
-- **Position in der Leiste:** Android überlässt die Sortierung der Notifications dem System.
-  Netsi ist als `ongoing` mit hoher Priorität auf einen vorderen Platz optimiert, eine
-  Garantie für Position 1 gibt es nicht (z. B. haben Anrufe Vorrang).
-- **Statusbar:** Text oder Zahlen direkt in der Statusbar-Leiste sind unter Stock-Android
-  nicht möglich – das System vergibt dort nur Icon-Slots. Dort erscheint das Netsi-Icon,
-  dessen Pfeile bei aktivem Traffic dicker werden; die Raten stehen im Drawer bzw. im QS-Tile.
-- **Screen OFF:** Um als Foreground Service zu laufen, zeigt Netsi bei ausgeschaltetem
-  Display eine minimale, stille Notification ohne Geschwindigkeits-Anzeige; gemessen wird
-  in dieser Phase nicht.
+- **Position in the shade:** Android leaves the sorting of notifications to the system.
+  netsi is optimized for a front position as `ongoing` with high priority, but there is
+  no guarantee for position 1 (e.g. calls take precedence).
+- **Status bar:** text or numbers directly in the status bar are not possible on stock
+  Android – the system only provides icon slots there. The netsi icon appears there,
+  whose arrows become thicker during active traffic; the rates are shown in the drawer
+  or QS tile.
+- **Screen off:** to run as a foreground service, netsi shows a minimal, silent
+  notification without speed display when the screen is off; nothing is measured in
+  this phase.
 
-## Datenschutz
+## Privacy
 
-Netsi besitzt keine `INTERNET`-Berechtigung. Alle Messungen bleiben auf dem Gerät.
+netsi has no `INTERNET` permission. All measurements stay on the device.
 
-## Lizenz
+## License
 
-*(noch offen)*
+MIT – see [LICENSE](LICENSE).
+
+## Documentation languages
+
+[English](README.md) · [Deutsch](README.de.md)

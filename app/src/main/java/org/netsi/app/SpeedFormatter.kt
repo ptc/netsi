@@ -2,13 +2,13 @@ package org.netsi.app
 
 import java.util.Locale
 
-/** Einheit, in der die Geschwindigkeit angezeigt wird. */
+/** Unit in which the speed is displayed. */
 enum class UnitMode { BYTES, BITS, BOTH }
 
 /**
- * Formatiert Byte-Raten menschlich lesbar – mit fester Zeichenbreite pro Feld,
- * damit die Ziffern in der Notification immer an der gleichen Position stehen
- * (tabellenartige Ausrichtung; Voraussetzung: Monospace-Schrift im Layout).
+ * Formats byte rates in a human-readable way – with fixed character width per
+ * field, so the digits in the notification always stay at the same position
+ * (table-like alignment; requires a monospace font in the layout).
  */
 object SpeedFormatter {
 
@@ -21,7 +21,7 @@ object SpeedFormatter {
         UnitMode.BOTH -> "${formatBytes(bytesPerSec)} ${formatBits(bytesPerSec * 8.0)}"
     }
 
-    /** Feste Breite: 7 Stellen Zahl + Leerzeichen + 4 Stellen Einheit = 12 Zeichen. */
+    /** Fixed width: 7 chars number + space + 4 chars unit = 12 chars. */
     fun formatBytes(bytesPerSec: Double): String = when {
         bytesPerSec >= 1024.0 * 1024.0 ->
             String.format(Locale.US, "%${NUMBER_WIDTH}.2f MB/s", bytesPerSec / (1024.0 * 1024.0))
@@ -31,7 +31,7 @@ object SpeedFormatter {
             String.format(Locale.US, "%${NUMBER_WIDTH}.0f B/s ", bytesPerSec)
     }
 
-    /** Feste Breite: 8 Stellen Zahl + Leerzeichen + 6 Stellen Einheit = 15 Zeichen. */
+    /** Fixed width: 8 chars number + space + 6 chars unit = 15 chars. */
     fun formatBits(bitsPerSec: Double): String = when {
         bitsPerSec >= 1_000_000.0 ->
             String.format(Locale.US, "%${BITS_NUMBER_WIDTH}.2f Mbit/s", bitsPerSec / 1_000_000.0)

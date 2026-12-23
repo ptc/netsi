@@ -12,12 +12,13 @@ import android.service.quicksettings.TileService
 import android.view.View
 import android.widget.RadioGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.google.android.material.materialswitch.MaterialSwitch
 
-/** Minimaler Einstellungsbildschirm im Material-3-Design. */
+/** Minimal settings screen in Material 3 design. */
 class SettingsActivity : AppCompatActivity() {
 
     private lateinit var switchEnabled: MaterialSwitch
@@ -45,8 +46,9 @@ class SettingsActivity : AppCompatActivity() {
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (!granted) {
-                // Ohne Permission bleibt die Drawer-Anzeige ab Android 13 unsichtbar.
-                // Der Service läuft trotzdem (z. B. für das QS-Tile).
+                // Without the permission the drawer display stays invisible on
+                // Android 13+; the service keeps running (e.g. for the QS tile).
+                Toast.makeText(this, R.string.notification_permission_denied, Toast.LENGTH_LONG).show()
             }
         }
 
@@ -136,7 +138,7 @@ class SettingsActivity : AppCompatActivity() {
         super.onPause()
     }
 
-    /** Zeigt die letzte Messung im aktuell gewählten Einheiten-Format. */
+    /** Shows the latest sample in the currently selected unit format. */
     private fun renderPreview() {
         val mode = Settings.unitMode(this)
         val showBytes = mode != UnitMode.BITS
@@ -162,7 +164,7 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
-    /** Startet/stoppt den Service bzw. lässt ihn die Einstellungen neu einlesen. */
+    /** Starts/stops the service or lets it re-read the settings. */
     private fun applyServiceState() {
         val intent = Intent(this, SpeedService::class.java)
         if (Settings.isEnabled(this)) {

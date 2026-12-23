@@ -2,7 +2,7 @@ package org.netsi.app
 
 import android.os.SystemClock
 
-/** Teilt die letzte gemessene Geschwindigkeit zwischen Service und QS-Tile. */
+/** Shares the latest measured speed between service and QS tile. */
 object SpeedState {
 
     @Volatile

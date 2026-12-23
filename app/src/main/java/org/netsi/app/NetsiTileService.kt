@@ -10,9 +10,9 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 
 /**
- * Quick-Settings-Tile, das die aktuelle Down-/Upload-Rate anzeigt.
- * Aktualisiert nur, solange die Quick-Settings-Leiste geöffnet ist
- * (onStartListening/onStopListening) – dadurch kein Dauer-Polling.
+ * Quick settings tile showing the current down/upload rate.
+ * Only updates while the quick settings shade is open (onStartListening/
+ * onStopListening) – no continuous polling.
  */
 class NetsiTileService : TileService() {
 
@@ -49,7 +49,7 @@ class NetsiTileService : TileService() {
             )
             startActivityAndCollapse(pendingIntent)
         } else {
-            // API < 34: nur die Intent-Variante verfügbar (versionsbedingt korrekt).
+            // API < 34: only the Intent variant is available (correct due to version guard).
             @SuppressLint("StartActivityAndCollapseDeprecated")
             startActivityAndCollapse(launch)
         }

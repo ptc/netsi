@@ -3,12 +3,12 @@ package org.netsi.app
 import android.net.TrafficStats
 import android.os.SystemClock
 
-/** Aktuelle Geschwindigkeit in Bytes pro Sekunde. */
+/** Current speed in bytes per second. */
 data class Speed(val downBytesPerSec: Double, val upBytesPerSec: Double)
 
 /**
- * Misst die Netzwerkgeschwindigkeit über die Delta-Berechnung der
- * Gesamt-Rx/Tx-Bytezähler aus [TrafficStats]. Benötigt keine Permission.
+ * Measures the network speed via delta calculation of the total Rx/Tx byte
+ * counters from [TrafficStats]. Requires no permission.
  */
 class SpeedMeter {
 
@@ -16,7 +16,7 @@ class SpeedMeter {
     private var lastTx = -1L
     private var lastTime = 0L
 
-    /** Nimmt eine Messung vor und gibt die Rate seit der letzten Messung zurück. */
+    /** Takes a sample and returns the rate since the last sample. */
     @Synchronized
     fun sample(): Speed {
         val rx = TrafficStats.getTotalRxBytes()
@@ -51,7 +51,7 @@ class SpeedMeter {
         return speed
     }
 
-    /** Verwirft den letzten Messpunkt (z. B. nach einer Pause). */
+    /** Discards the last sample point (e.g. after a pause). */
     @Synchronized
     fun reset() {
         lastRx = -1L

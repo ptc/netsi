@@ -10,7 +10,7 @@ import android.view.View
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 
-/** Baut und aktualisiert die Netsi-Notifications (Speed-Anzeige und Minimal-Zustand). */
+/** Builds and updates the netsi notifications (speed display and minimal state). */
 object SpeedNotification {
 
     const val NOTIFICATION_ID = 1001
@@ -44,7 +44,7 @@ object SpeedNotification {
         nm.createNotificationChannel(minimal)
     }
 
-    /** Notification mit der Live-Anzeige: Upload über Download, zwei feste Wertspalten. */
+    /** Notification with the live display: upload above download, two fixed value columns. */
     fun buildSpeed(
         context: Context,
         speed: Speed,
@@ -97,8 +97,8 @@ object SpeedNotification {
     }
 
     /**
-     * Minimale, stille Notification. Noch nötig, solange der Service im Vordergrund
-     * läuft (z. B. bei ausgeschaltetem Display oder deaktivierter Speed-Anzeige).
+     * Minimal, silent notification. Still required while the service runs in the
+     * foreground (e.g. when the display is off or the speed display is disabled).
      */
     fun buildMinimal(context: Context): Notification {
         return NotificationCompat.Builder(context, CHANNEL_MINIMAL)

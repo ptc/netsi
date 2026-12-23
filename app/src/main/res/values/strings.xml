@@ -3,22 +3,23 @@
     <string name="app_name">netsi</string>
     <string name="tile_label">netsi</string>
 
-    <string name="settings_enable">Netsi aktivieren</string>
-    <string name="settings_interval_header">Update-Intervall</string>
-    <string name="settings_interval_fast">0,5 Sekunden</string>
-    <string name="settings_interval_slow">1 Sekunde</string>
-    <string name="settings_notification">Notification im Drawer anzeigen</string>
-    <string name="settings_tile">Quick-Settings-Tile anzeigen</string>
-    <string name="settings_unit_header">Einheit</string>
-    <string name="settings_unit_bytes">Byte pro Sekunde (KB/s, MB/s)</string>
-    <string name="settings_unit_bits">Bit pro Sekunde (kbit/s, Mbit/s)</string>
-    <string name="settings_unit_both">Beides</string>
-    <string name="settings_hint">Hinweis: Das Quick-Settings-Tile fügst du einmalig selbst über das Stift-Symbol in den Quick Settings hinzu. Die Messung läuft nur, während das Display eingeschaltet ist.</string>
+    <string name="settings_enable">Enable netsi</string>
+    <string name="settings_interval_header">Update interval</string>
+    <string name="settings_interval_fast">0.5 seconds</string>
+    <string name="settings_interval_slow">1 second</string>
+    <string name="settings_notification">Show notification in the drawer</string>
+    <string name="settings_tile">Show quick settings tile</string>
+    <string name="settings_unit_header">Unit</string>
+    <string name="settings_unit_bytes">Bytes per second (KB/s, MB/s)</string>
+    <string name="settings_unit_bits">Bits per second (kbit/s, Mbit/s)</string>
+    <string name="settings_unit_both">Both</string>
+    <string name="settings_hint">Note: add the quick settings tile once yourself via the pencil icon in Quick Settings. Measurement only runs while the screen is on.</string>
 
-    <string name="channel_speed_name">Geschwindigkeitsanzeige</string>
-    <string name="channel_speed_description">Live-Anzeige der Down- und Upload-Rate</string>
+    <string name="channel_speed_name">Speed display</string>
+    <string name="channel_speed_description">Live display of down- and upload rate</string>
     <string name="channel_minimal_name">Status</string>
-    <string name="notification_minimal_text">Netsi ist aktiv</string>
+    <string name="notification_minimal_text">netsi is active</string>
+    <string name="notification_permission_denied">Notification permission denied – the drawer display stays invisible on Android 13+. The tile still works.</string>
 
     <string name="arrow_up">↑</string>
     <string name="arrow_down">↓</string>

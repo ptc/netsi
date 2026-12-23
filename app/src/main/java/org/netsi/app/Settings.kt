@@ -3,7 +3,7 @@ package org.netsi.app
 import android.content.Context
 import android.content.SharedPreferences
 
-/** Zentraler Zugriff auf die Netsi-Einstellungen (SharedPreferences). */
+/** Central access to the netsi settings (SharedPreferences). */
 object Settings {
 
     private const val PREFS_NAME = "netsi_settings"
