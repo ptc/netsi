@@ -36,6 +36,11 @@ updated every 0.5 or 1 second.
 - **Table-like display:** dedicated fixed columns for byte and bit values (right-aligned,
   monospace, fixed field widths) – both values stay put and never shift each other
 - **Live preview** at the top of the settings: current rate in the same format as the notification
+- **Charging power display** (toggleable): third row in the notification and preview showing
+  the battery-side power in watts – `⚡ +6.3 W` while charging, `⚡ -1.8 W` while discharging –
+  plus a rolling 60-second average in a Ø column left of the current value.
+  Both the power row and the Ø column have their own switches in the settings.
+  Hidden automatically on devices without a current sensor
 - **Dynamic status bar icon:** the arrows in the status bar become thicker as soon as data
   flows in that direction (from ~512 B/s, with hysteresis against flickering)
 - **Configurable update interval:** 0.5 s or 1 s
@@ -46,6 +51,22 @@ updated every 0.5 or 1 second.
 - **Private:** no internet permission, no data collection – measurement happens
   exclusively locally via `TrafficStats`
 - **Bilingual:** English and German (follows the system language)
+
+### The rows in the notification
+
+```
+↑     1.4 KB/s   11.2 kbit/s
+↓     3.8 KB/s   31.4 kbit/s
+⚡   Ø +5.2 W    +6.3 W
+      average    current
+```
+
+- **↑ / ↓:** up- and download rate – in unit mode "both" each value has its own fixed
+  column (bytes left, bits right), in single-unit modes one column spans the row
+- **⚡ row (optional):** battery-side power in watts – `+` = charging, `−` = discharging;
+  `Ø` = rolling 60-second average, right value = current power. The row and the Ø column
+  have separate switches in the settings; the row hides itself on devices without a
+  current sensor
 
 ## Requirements
 
@@ -128,8 +149,9 @@ git push origin v1.0.0
 3. The speed appears in the notification drawer from now on (while the screen is on).
 4. Optional: add the **QS tile** once via the pencil icon in Quick Settings – Android
    does not allow apps to place tiles programmatically.
-5. In the settings, interval, unit (bytes/s, bits/s, both), drawer notification and tile
-   can be configured independently; **"Enable netsi"** switches everything centrally.
+5. In the settings, interval, unit (bytes/s, bits/s, both), drawer notification, tile,
+   charging power and the Ø average can be configured independently;
+   **"Enable netsi"** switches everything centrally.
 
 ## Architecture (overview)
 
@@ -137,9 +159,10 @@ git push origin v1.0.0
 |---|---|
 | `SettingsActivity` | Material 3 settings screen with live preview, SharedPreferences, starts/stops the service |
 | `SpeedService` | Foreground service; measures TrafficStats deltas at the configured interval, pauses on screen off |
-| `SpeedNotification` | Ongoing notification with RemoteViews layout (↑ upload / ↓ download, two fixed value columns) |
+| `SpeedNotification` | Ongoing notification with RemoteViews layout (↑ upload / ↓ download with fixed value columns, optional ⚡ battery row with Ø average) |
 | `NetsiTileService` | Quick settings tile with current rate (updates only while the shade is open) |
-| `SpeedMeter` / `SpeedFormatter` | Delta measurement via `TrafficStats`, formatting in B/s, KB/s, MB/s, bit/s, kbit/s, Mbit/s with fixed field widths |
+| `SpeedMeter` / `SpeedFormatter` | Delta measurement via `TrafficStats`, formatting in B/s, KB/s, MB/s, bit/s, kbit/s, Mbit/s, W with fixed field widths |
+| `BatteryPowerSampler` / `PowerAverage` | Battery current × voltage → watts (battery-side estimate) and rolling 60-second average of signed power |
 
 Details and recorded decisions: [PLAN.md](PLAN.md).
 
@@ -155,6 +178,10 @@ Details and recorded decisions: [PLAN.md](PLAN.md).
 - **Screen off:** to run as a foreground service, netsi shows a minimal, silent
   notification without speed display when the screen is off; nothing is measured in
   this phase.
+- **Charging power:** measured battery-side (current × voltage), not at the USB input –
+  the actual charger wattage and fast-charging negotiation are not exposed by the public
+  Android API. Values are estimates and device-dependent; on devices without a current
+  sensor the row stays hidden.
 
 ## Privacy
 

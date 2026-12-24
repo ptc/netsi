@@ -21,6 +21,10 @@
     <string name="notification_minimal_text">Netsi ist aktiv</string>
     <string name="notification_permission_denied">Notification-Berechtigung verweigert – die Anzeige im Drawer bleibt ab Android 13 unsichtbar. Das Tile funktioniert trotzdem.</string>
 
+    <string name="settings_battery">Ladeleistung anzeigen (akku-seitige Schätzung)</string>
+    <string name="settings_battery_avg">Durchschnitt anzeigen (Ø, letzte 60 s)</string>
+    <string name="bolt">⚡</string>
+
     <string name="arrow_up">↑</string>
     <string name="arrow_down">↓</string>
     <string name="tile_speed">↑ %1$s  ↓ %2$s</string>

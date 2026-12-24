@@ -39,6 +39,23 @@ class SpeedFormatterTest {
     }
 
     @Test
+    fun `power field has fixed width of 8 chars and a direction sign`() {
+        assertEquals(8, SpeedFormatter.formatPower(6.3, charging = true).length)
+        assertEquals(8, SpeedFormatter.formatPower(1.8, charging = false).length)
+        assertTrue(SpeedFormatter.formatPower(6.3, true).trim().startsWith("+6.3 W"))
+        assertTrue(SpeedFormatter.formatPower(1.8, false).trim().startsWith("-1.8 W"))
+    }
+
+    @Test
+    fun `average power has Ø prefix and fixed width of 9 chars`() {
+        assertEquals(9, SpeedFormatter.formatAvgPower(5.2).length)
+        assertEquals(9, SpeedFormatter.formatAvgPower(-1.8).length)
+        assertTrue(SpeedFormatter.formatAvgPower(5.2).startsWith("Ø"))
+        assertTrue(SpeedFormatter.formatAvgPower(5.2).contains("+5.2 W"))
+        assertTrue(SpeedFormatter.formatAvgPower(-1.8).contains("-1.8 W"))
+    }
+
+    @Test
     fun `both mode combines byte and bit field`() {
         val combined = SpeedFormatter.format(86_000.0, UnitMode.BOTH)
         assertEquals(12 + 1 + 15, combined.length)

@@ -21,6 +21,10 @@
     <string name="notification_minimal_text">netsi is active</string>
     <string name="notification_permission_denied">Notification permission denied – the drawer display stays invisible on Android 13+. The tile still works.</string>
 
+    <string name="settings_battery">Show charging power (battery-side estimate)</string>
+    <string name="settings_battery_avg">Show average (Ø, last 60 s)</string>
+    <string name="bolt">⚡</string>
+
     <string name="arrow_up">↑</string>
     <string name="arrow_down">↓</string>
     <string name="tile_speed">↑ %1$s  ↓ %2$s</string>

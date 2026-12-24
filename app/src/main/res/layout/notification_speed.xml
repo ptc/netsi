@@ -89,4 +89,45 @@
             android:textColor="@color/notification_text"
             android:textSize="14sp" />
     </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/row_battery"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="24dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/bolt"
+            android:textColor="@color/notification_text"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/text_battery_avg"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="4"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:gravity="end"
+            android:singleLine="true"
+            android:textColor="@color/notification_text"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/text_battery"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="5"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:gravity="end"
+            android:singleLine="true"
+            android:textColor="@color/notification_text"
+            android:textSize="14sp" />
+    </LinearLayout>
 </LinearLayout>

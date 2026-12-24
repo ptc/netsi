@@ -80,6 +80,18 @@ object SpeedNotification {
                     setTextViewText(R.id.text_download_bits, SpeedFormatter.formatBits(speed.downBytesPerSec * 8.0))
                 }
             }
+
+            val battery = SpeedState.lastBatteryPower
+            val showBattery = Settings.showBattery(context) && battery?.supported == true
+            val showAvg = showBattery && Settings.showBatteryAvg(context)
+            setViewVisibility(R.id.row_battery, if (showBattery) View.VISIBLE else View.GONE)
+            setViewVisibility(R.id.text_battery_avg, if (showAvg) View.VISIBLE else View.GONE)
+            if (showBattery && battery != null) {
+                if (showAvg) {
+                    setTextViewText(R.id.text_battery_avg, SpeedFormatter.formatAvgPower(battery.avgWatts))
+                }
+                setTextViewText(R.id.text_battery, SpeedFormatter.formatPower(battery.watts, battery.charging))
+            }
         }
 
         return NotificationCompat.Builder(context, CHANNEL_SPEED)

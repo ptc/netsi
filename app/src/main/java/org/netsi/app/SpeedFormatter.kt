@@ -40,4 +40,18 @@ object SpeedFormatter {
         else ->
             String.format(Locale.US, "%${BITS_NUMBER_WIDTH}.0f bit/s ", bitsPerSec)
     }
+
+    /** Formats an already-signed power value with a fixed width of 8 chars. */
+    fun formatSignedPower(signedWatts: Double): String =
+        String.format(Locale.US, "%+6.1f W", signedWatts)
+
+    /**
+     * Formats battery power in watts with a fixed width of 8 chars.
+     * Positive sign = charging (into the battery), negative = discharging.
+     */
+    fun formatPower(watts: Double, charging: Boolean): String =
+        formatSignedPower(if (charging) watts else -watts)
+
+    /** Average power with a Ø prefix, fixed width of 9 chars (signed like [formatSignedPower]). */
+    fun formatAvgPower(avgSignedWatts: Double): String = "Ø" + formatSignedPower(avgSignedWatts)
 }

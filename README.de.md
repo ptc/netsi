@@ -37,6 +37,11 @@ aktualisiert alle 0,5 oder 1 Sekunde.
   Monospace, feste Feldbreiten) – beide Werte stehen fest und verschieben einander nicht
 - **Live-Vorschau** ganz oben in den Einstellungen: aktuelle Rate im gleichen Format
   wie die Notification
+- **Ladeleistungs-Anzeige** (abschaltbar): dritte Zeile in Notification und Vorschau mit
+  der akku-seitigen Leistung in Watt – `⚡ +6,3 W` beim Laden, `⚡ -1,8 W` beim Entladen –
+  sowie ein rollierender 60-Sekunden-Durchschnitt in einer Ø-Spalte links vom aktuellen Wert.
+  Sowohl die Leistungs-Zeile als auch die Ø-Spalte haben eigene Schalter in den Einstellungen.
+  Auf Geräten ohne Stromsensor wird die Zeile automatisch ausgeblendet
 - **Dynamisches Statusbar-Icon:** die Pfeile in der Statusbar werden dicker, sobald in die
   Richtung Daten fließen (ab ca. 512 B/s, mit Hysterese gegen Flackern)
 - **Update-Intervall** konfigurierbar: 0,5 s oder 1 s
@@ -47,6 +52,23 @@ aktualisiert alle 0,5 oder 1 Sekunde.
 - **Privat:** keine Internet-Berechtigung, keine Datensammlung – die Messung erfolgt
   ausschließlich lokal über `TrafficStats`
 - **Zweisprachig:** Deutsch und Englisch (folgt der Systemsprache)
+
+### Die Zeilen in der Notification
+
+```
+↑     1.4 KB/s   11.2 kbit/s
+↓     3.8 KB/s   31.4 kbit/s
+⚡   Ø +5.2 W    +6.3 W
+      Durchschnitt  aktuell
+```
+
+- **↑ / ↓:** Up- und Download-Rate – im Einheits-Modus „Beides“ hat jeder Wert eine eigene
+  feste Spalte (Byte links, Bit rechts), in den Einzel-Modi nimmt eine Spalte die volle
+  Zeilenbreite ein
+- **⚡-Zeile (optional):** akku-seitige Leistung in Watt – `+` = Laden, `−` = Entladen;
+  `Ø` = rollierender 60-Sekunden-Durchschnitt, rechter Wert = aktuelle Leistung. Zeile und
+  Ø-Spalte haben separate Schalter in den Einstellungen; auf Geräten ohne Stromsensor
+  blendet sich die Zeile selbst aus
 
 ## Voraussetzungen
 
@@ -131,8 +153,8 @@ git push origin v1.0.0
 4. Optional: Das **QS-Tile** einmalig über das Stift-Symbol in den Quick Settings zur
    Leiste hinzufügen – Android erlaubt Apps nicht, Tiles programmatisch zu platzieren.
 5. In den Einstellungen lassen sich Intervall, Einheit (Byte/s, Bit/s, beides),
-   Drawer-Notification und Tile unabhängig voneinander konfigurieren; über
-   **„Netsi aktivieren“** wird alles zentral an-/abgeschaltet.
+   Drawer-Notification, Tile, Ladeleistung und Ø-Durchschnitt unabhängig voneinander
+   konfigurieren; über **„Netsi aktivieren“** wird alles zentral an-/abgeschaltet.
 
 ## Architektur (Überblick)
 
@@ -140,9 +162,10 @@ git push origin v1.0.0
 |---|---|
 | `SettingsActivity` | Material-3-Einstellungscreen mit Live-Vorschau, SharedPreferences, startet/stoppt den Service |
 | `SpeedService` | Foreground Service; misst TrafficStats-Deltas im konfigurierten Intervall, pausiert bei Screen OFF |
-| `SpeedNotification` | Ongoing-Notification mit RemoteViews-Layout (↑ Upload / ↓ Download, zwei feste Wertspalten) |
+| `SpeedNotification` | Ongoing-Notification mit RemoteViews-Layout (↑ Upload / ↓ Download mit festen Wertspalten, optionale ⚡-Battery-Zeile mit Ø-Durchschnitt) |
 | `NetsiTileService` | Quick-Settings-Tile mit aktueller Rate (aktualisiert nur bei geöffneter Leiste) |
-| `SpeedMeter` / `SpeedFormatter` | Delta-Messung über `TrafficStats`, Formatierung in B/s, KB/s, MB/s, bit/s, kbit/s, Mbit/s mit festen Feldbreiten |
+| `SpeedMeter` / `SpeedFormatter` | Delta-Messung über `TrafficStats`, Formatierung in B/s, KB/s, MB/s, bit/s, kbit/s, Mbit/s, W mit festen Feldbreiten |
+| `BatteryPowerSampler` / `PowerAverage` | Akku-Strom × Spannung → Watt (akku-seitige Schätzung) und rollierender 60-Sekunden-Durchschnitt der vorzeichenbehafteten Leistung |
 
 Details und festgelegte Entscheidungen: [PLAN.md](PLAN.md) (englisch).
 
@@ -157,6 +180,10 @@ Details und festgelegte Entscheidungen: [PLAN.md](PLAN.md) (englisch).
 - **Screen OFF:** Um als Foreground Service zu laufen, zeigt Netsi bei ausgeschaltetem
   Display eine minimale, stille Notification ohne Geschwindigkeits-Anzeige; gemessen
   wird in dieser Phase nicht.
+- **Ladeleistung:** wird akku-seitig gemessen (Strom × Spannung), nicht am USB-Eingang –
+  die tatsächliche Netzteil-Leistung und die Schnelllade-Aushandlung sind über die
+  öffentliche Android-API nicht zugänglich. Die Werte sind Schätzungen und
+  geräteabhängig; auf Geräten ohne Stromsensor bleibt die Zeile ausgeblendet.
 
 ## Datenschutz
 

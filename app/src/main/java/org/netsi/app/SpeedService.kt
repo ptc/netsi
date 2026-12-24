@@ -32,6 +32,7 @@ class SpeedService : Service() {
 
     private val handler = Handler(Looper.getMainLooper())
     private val meter = SpeedMeter()
+    private val powerAverage = PowerAverage()
 
     private var running = false
     private var screenOn = true
@@ -44,6 +45,9 @@ class SpeedService : Service() {
             val speed = meter.sample()
             SpeedState.update(speed)
             updateArrowState(speed)
+            if (Settings.showBattery(this@SpeedService)) {
+                SpeedState.updateBattery(withAverage(BatteryPowerSampler.sample(this@SpeedService)))
+            }
             if (Settings.showNotification(this@SpeedService)) {
                 SpeedNotification.update(this@SpeedService, speed, currentIcon())
             }
@@ -94,6 +98,7 @@ class SpeedService : Service() {
     private fun startMeasurement() {
         running = true
         meter.reset()
+        powerAverage.reset()
         downThick = false
         upThick = false
         handler.removeCallbacks(ticker)
@@ -105,6 +110,7 @@ class SpeedService : Service() {
         running = false
         handler.removeCallbacks(ticker)
         stopForeground(STOP_FOREGROUND_REMOVE)
+        SpeedState.updateBattery(null)
         SpeedNotification.cancel(this)
     }
 
@@ -132,6 +138,13 @@ class SpeedService : Service() {
             SpeedNotification.buildMinimal(this)
         }
         startForeground(SpeedNotification.NOTIFICATION_ID, notification)
+    }
+
+    /** Adds the sample to the rolling average and returns the power with avgWatts filled. */
+    private fun withAverage(power: BatteryPower): BatteryPower {
+        if (!power.supported) return power
+        val signed = if (power.charging) power.watts else -power.watts
+        return power.copy(avgWatts = powerAverage.add(signed))
     }
 
     /** Hysteresis: arrow becomes thick at THICK_ON and only thin again below THICK_OFF. */

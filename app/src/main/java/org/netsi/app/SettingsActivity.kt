@@ -24,20 +24,34 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var switchEnabled: MaterialSwitch
     private lateinit var switchNotification: MaterialSwitch
     private lateinit var switchTile: MaterialSwitch
+    private lateinit var switchBattery: MaterialSwitch
+    private lateinit var switchBatteryAvg: MaterialSwitch
     private lateinit var radioInterval: RadioGroup
     private lateinit var radioUnit: RadioGroup
     private lateinit var previewUploadBytes: TextView
     private lateinit var previewUploadBits: TextView
     private lateinit var previewDownloadBytes: TextView
     private lateinit var previewDownloadBits: TextView
+    private lateinit var previewRowBattery: View
+    private lateinit var previewBatteryAvg: TextView
+    private lateinit var previewBattery: TextView
 
     private val handler = Handler(Looper.getMainLooper())
     private val previewMeter = SpeedMeter()
+    private val powerAverage = PowerAverage()
     private var lastPreviewSpeed = Speed(0.0, 0.0)
+    private var lastBatteryPower: BatteryPower? = null
 
     private val previewTicker = object : Runnable {
         override fun run() {
             lastPreviewSpeed = previewMeter.sample()
+            val power = BatteryPowerSampler.sample(this@SettingsActivity)
+            lastBatteryPower = if (power.supported) {
+                val signed = if (power.charging) power.watts else -power.watts
+                power.copy(avgWatts = powerAverage.add(signed))
+            } else {
+                power
+            }
             renderPreview()
             handler.postDelayed(this, PREVIEW_INTERVAL_MS)
         }
@@ -59,12 +73,17 @@ class SettingsActivity : AppCompatActivity() {
         switchEnabled = findViewById(R.id.switch_enabled)
         switchNotification = findViewById(R.id.switch_notification)
         switchTile = findViewById(R.id.switch_tile)
+        switchBattery = findViewById(R.id.switch_battery)
+        switchBatteryAvg = findViewById(R.id.switch_battery_avg)
         radioInterval = findViewById(R.id.radio_interval)
         radioUnit = findViewById(R.id.radio_unit)
         previewUploadBytes = findViewById(R.id.preview_upload_bytes)
         previewUploadBits = findViewById(R.id.preview_upload_bits)
         previewDownloadBytes = findViewById(R.id.preview_download_bytes)
         previewDownloadBits = findViewById(R.id.preview_download_bits)
+        previewRowBattery = findViewById(R.id.preview_row_battery)
+        previewBatteryAvg = findViewById(R.id.preview_battery_avg)
+        previewBattery = findViewById(R.id.preview_battery)
 
         loadSettings()
 
@@ -82,6 +101,18 @@ class SettingsActivity : AppCompatActivity() {
         switchTile.setOnCheckedChangeListener { _, checked ->
             Settings.setShowTile(this, checked)
             applyServiceState()
+        }
+
+        switchBattery.setOnCheckedChangeListener { _, checked ->
+            Settings.setShowBattery(this, checked)
+            applyServiceState()
+            renderPreview()
+        }
+
+        switchBatteryAvg.setOnCheckedChangeListener { _, checked ->
+            Settings.setShowBatteryAvg(this, checked)
+            applyServiceState()
+            renderPreview()
         }
 
         radioInterval.setOnCheckedChangeListener { _, checkedId ->
@@ -110,6 +141,8 @@ class SettingsActivity : AppCompatActivity() {
         switchEnabled.isChecked = Settings.isEnabled(this)
         switchNotification.isChecked = Settings.showNotification(this)
         switchTile.isChecked = Settings.showTile(this)
+        switchBattery.isChecked = Settings.showBattery(this)
+        switchBatteryAvg.isChecked = Settings.showBatteryAvg(this)
         radioInterval.check(
             if (Settings.intervalMs(this) == Settings.INTERVAL_FAST) {
                 R.id.radio_fast
@@ -129,6 +162,8 @@ class SettingsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         previewMeter.reset()
+        powerAverage.reset()
+        lastBatteryPower = null
         handler.removeCallbacks(previewTicker)
         handler.post(previewTicker)
     }
@@ -153,6 +188,18 @@ class SettingsActivity : AppCompatActivity() {
         previewDownloadBits.text = if (showBits) SpeedFormatter.formatBits(lastPreviewSpeed.downBytesPerSec * 8.0) else ""
         previewDownloadBytes.visibility = if (showBytes) View.VISIBLE else View.GONE
         previewDownloadBits.visibility = if (showBits) View.VISIBLE else View.GONE
+
+        val battery = lastBatteryPower
+        val showBattery = Settings.showBattery(this) && battery?.supported == true
+        val showAvg = showBattery && Settings.showBatteryAvg(this)
+        previewRowBattery.visibility = if (showBattery) View.VISIBLE else View.GONE
+        previewBatteryAvg.visibility = if (showAvg) View.VISIBLE else View.GONE
+        if (showBattery && battery != null) {
+            if (showAvg) {
+                previewBatteryAvg.text = SpeedFormatter.formatAvgPower(battery.avgWatts)
+            }
+            previewBattery.text = SpeedFormatter.formatPower(battery.watts, battery.charging)
+        }
     }
 
     private fun ensureNotificationPermission() {

@@ -13,6 +13,8 @@ object Settings {
     const val KEY_SHOW_NOTIFICATION = "show_notification"
     const val KEY_SHOW_TILE = "show_tile"
     const val KEY_UNIT_MODE = "unit_mode"
+    const val KEY_SHOW_BATTERY = "show_battery"
+    const val KEY_SHOW_BATTERY_AVG = "show_battery_avg"
 
     const val INTERVAL_FAST = 500L
     const val INTERVAL_SLOW = 1000L
@@ -57,5 +59,19 @@ object Settings {
 
     fun setUnitMode(context: Context, mode: UnitMode) {
         prefs(context).edit().putString(KEY_UNIT_MODE, mode.name).apply()
+    }
+
+    fun showBattery(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_SHOW_BATTERY, true)
+
+    fun setShowBattery(context: Context, show: Boolean) {
+        prefs(context).edit().putBoolean(KEY_SHOW_BATTERY, show).apply()
+    }
+
+    fun showBatteryAvg(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_SHOW_BATTERY_AVG, true)
+
+    fun setShowBatteryAvg(context: Context, show: Boolean) {
+        prefs(context).edit().putBoolean(KEY_SHOW_BATTERY_AVG, show).apply()
     }
 }

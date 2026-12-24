@@ -17,4 +17,12 @@ object SpeedState {
         lastSpeed = speed
         lastUpdateElapsed = SystemClock.elapsedRealtime()
     }
+
+    @Volatile
+    var lastBatteryPower: BatteryPower? = null
+        private set
+
+    fun updateBattery(power: BatteryPower?) {
+        lastBatteryPower = power
+    }
 }

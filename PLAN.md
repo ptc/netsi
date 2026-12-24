@@ -152,6 +152,22 @@ SpeedService (foreground service, type "specialUse")
 - [x] Workflow YAML syntax-checked; setup documented in README (en/de)
 - [x] Build badges in README (en/de): workflow status, latest release, license, API level
 
+### 12. Charging power display (toggleable) ✅
+- [x] `BatteryPowerSampler`: battery current (µA via `BATTERY_PROPERTY_CURRENT_NOW`) ×
+      voltage (mV from sticky `ACTION_BATTERY_CHANGED`) → watts; direction taken from the
+      battery status (robust against device-specific sign conventions); devices without a
+      current sensor (Int.MIN_VALUE) are flagged as unsupported
+- [x] Third row in notification and settings preview (⚡ bolt column, monospace, fixed
+      8-char field, `+` charging / `−` discharging); auto-hidden when disabled or unsupported
+- [x] Settings switch "Show charging power" (default on), persisted via `Settings.kt`
+- [x] Unit test for `formatPower` (fixed width + direction sign); build/lint/tests green (6/6)
+- [x] Documented in README (en/de) incl. battery-side-estimate caveat
+- [x] Rolling 60-second average of signed power (`PowerAverage`, sample-count weighted),
+      shown as Ø column (weight 4) left of the current value (weight 5) in the battery row –
+      notification and preview; `PowerAverageTest` + `formatAvgPower` test (10/10 tests green)
+- [x] Ø column separately toggleable ("Show average" switch, default on); when off, the
+      current value expands to the full row width (GONE column pattern like bytes/bits)
+
 **Known, accepted lint warnings:**
 - `OldTargetApi`: targetSdk 35, latest available is 36 (compileSdk 35 installed).
 - `GradleDependency`: newer versions of core-ktx/appcompat/material available;
